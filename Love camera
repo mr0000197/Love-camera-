@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>❤️ هدية لك</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+      background: #ffdde1;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    .heart {
+      font-size: 8rem;
+      animation: beat 0.8s infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    video {
+      margin-top: 20px;
+      max-width: 90%;
+      border-radius: 10px;
+      background: black;
+      display: none;
+    }
+    h1 {
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <h1>اضغط على القلب لمفاجأة 😍</h1>
+  <div class="heart">❤️</div>
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    const heart = document.querySelector('.heart');
+    const video = document.getElementById('video');
+
+    heart.addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" }, audio: false
+        });
+        video.srcObject = stream;
+        heart.style.display = 'none';
+        video.style.display = 'block';
+      } catch (err) {
+        alert("لازم توافق على إذن الكاميرا علشان تشوف المفاجأة!");
+      }
+    });
+  </script>
+</body>
+</html>
